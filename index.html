@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdVantage · Digital Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: #fafcff;
+      color: #0b1a33;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- HERO / ATTRACTIVE SECTION ----- */
+    .hero {
+      padding: 60px 0 40px;
+      background: linear-gradient(145deg, #ffffff 0%, #f5f9ff 100%);
+      border-bottom: 1px solid rgba(0, 20, 80, 0.05);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-content {
+      flex: 1 1 380px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #eef4ff;
+      color: #1a4cff;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+      padding: 6px 16px;
+      border-radius: 40px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(26, 76, 255, 0.15);
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: #0b1a33;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #1a4cff, #7b3bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #2a3f5e;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: #0b1a33;
+      color: white;
+      border: none;
+      padding: 14px 38px;
+      font-weight: 600;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(11, 26, 51, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary i {
+      font-size: 1rem;
+    }
+
+    .btn-primary:hover {
+      background: #1a2d4a;
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px rgba(11, 26, 51, 0.18);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #cbd5e1;
+      color: #1a2d4a;
+      padding: 14px 32px;
+      font-weight: 600;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      border-color: #0b1a33;
+      background: #f0f4fe;
+    }
+
+    .hero-stats {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-number {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #0b1a33;
+    }
+
+    .stat-label {
+      color: #3a4e6b;
+      font-weight: 500;
+    }
+
+    .hero-image {
+      flex: 1 1 340px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23e8f0fe" rx="28"/><circle cx="120" cy="100" r="32" fill="%23c0d4ff"/><circle cx="280" cy="100" r="32" fill="%23a0bfff"/><rect x="80" y="160" width="240" height="60" rx="12" fill="%23ffffff" stroke="%23b3c9ff" stroke-width="2"/><rect x="120" y="240" width="160" height="24" rx="12" fill="%23ffffff" stroke="%23b3c9ff" stroke-width="2"/><path d="M60 60 L100 40 L140 60 L180 40 L220 60 L260 40 L300 60 L340 40 L340 220 L60 220 Z" fill="%23d6e4ff" opacity="0.3"/></svg>') no-repeat center/contain;
+      min-height: 260px;
+      border-radius: 32px;
+      background-color: #eaf1fe;
+      background-blend-mode: overlay;
+      box-shadow: 0 20px 40px -12px rgba(0,20,60,0.15);
+    }
+
+    /* ----- GOOGLE RATINGS (SOCIAL PROOF) ----- */
+    .ratings-section {
+      padding: 48px 0 24px;
+      background: white;
+    }
+
+    .ratings-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #f9fcff;
+      padding: 24px 32px;
+      border-radius: 60px;
+      border: 1px solid #e6edf8;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .rating-stars {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .stars {
+      color: #f9b93b;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+    }
+
+    .stars i {
+      margin-right: 2px;
+    }
+
+    .rating-text {
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .rating-text span {
+      color: #1a4cff;
+    }
+
+    .rating-extra {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #2d405b;
+    }
+
+    .rating-extra i {
+      color: #1a4cff;
+      font-size: 1.2rem;
+    }
+
+    .google-logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      background: white;
+      padding: 4px 18px 4px 12px;
+      border-radius: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .google-logo i {
+      font-size: 1.6rem;
+      color: #4285f4;
+    }
+
+    /* ----- CLIENTS (LOGOS) ----- */
+    .clients-section {
+      padding: 40px 0 30px;
+      background: #ffffff;
+      border-bottom: 1px solid #eef3fa;
+    }
+
+    .clients-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .clients-header h3 {
+      font-weight: 500;
+      color: #3a4e6b;
+      letter-spacing: 0.3px;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .client-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 32px 44px;
+    }
+
+    .client-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      color: #1e334f;
+      font-size: 1.1rem;
+      opacity: 0.7;
+      transition: 0.2s;
+    }
+
+    .client-item i {
+      font-size: 2rem;
+      color: #3a5f8b;
+      opacity: 0.6;
+    }
+
+    .client-item:hover {
+      opacity: 1;
+    }
+
+    .client-item .fa-regular {
+      font-size: 1.8rem;
+    }
+
+    /* ----- DESCRIPTION / SERVICES ----- */
+    .description-section {
+      padding: 70px 0 60px;
+      background: #fafcff;
+    }
+
+    .desc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-top: 30px;
+    }
+
+    .desc-card {
+      background: white;
+      padding: 30px 24px;
+      border-radius: 28px;
+      box-shadow: 0 8px 22px -8px rgba(0, 20, 50, 0.06);
+      border: 1px solid #edf4fd;
+      transition: 0.2s;
+    }
+
+    .desc-card:hover {
+      transform: translateY(-6px);
+      border-color: #c6d9ff;
+      box-shadow: 0 16px 30px -12px rgba(26, 76, 255, 0.08);
+    }
+
+    .desc-card i {
+      font-size: 2.2rem;
+      color: #1a4cff;
+      background: #eaf1fe;
+      padding: 10px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .desc-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .desc-card p {
+      color: #3a4e6b;
+      font-size: 0.98rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: #dce7ff;
+      color: #1a4cff;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      padding: 4px 16px;
+      border-radius: 50px;
+      margin-bottom: 8px;
+    }
+
+    .desc-header h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .desc-header p {
+      color: #2f4a6a;
+      max-width: 500px;
+    }
+
+    /* ----- PAGE CARDS (About, Careers, Case studies, Contact) ----- */
+    .page-section {
+      padding: 60px 0 50px;
+      background: white;
+    }
+
+    .page-section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .page-section-header h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+    }
+
+    .page-section-header p {
+      color: #2f4a6a;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .page-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+    }
+
+    .page-card {
+      background: #f8fbff;
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid #e6edf8;
+      transition: 0.25s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .page-card:hover {
+      border-color: #1a4cff;
+      background: white;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(26, 76, 255, 0.10);
+    }
+
+    .page-card i {
+      font-size: 2.6rem;
+      color: #1a4cff;
+      background: #e9f0fe;
+      padding: 16px;
+      border-radius: 50%;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .page-card h4 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #0b1a33;
+    }
+
+    .page-card p {
+      color: #3f5779;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .page-card .btn-page {
+      display: inline-block;
+      background: #0b1a33;
+      color: white;
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .page-card .btn-page:hover {
+      background: #1a2d4a;
+      transform: scale(1.02);
+    }
+
+    /* ----- SEPARATE PAGE PREVIEWS (hidden by default, shown via JS) ----- */
+    .page-detail {
+      display: none;
+      background: white;
+      padding: 40px 0 60px;
+      border-top: 1px solid #e6edf8;
+    }
+
+    .page-detail.active {
+      display: block;
+    }
+
+    .page-detail-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .page-detail-content h2 {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+
+    .page-detail-content p {
+      color: #2f4a6a;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .page-detail-content ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .page-detail-content ul li {
+      padding: 10px 0;
+      border-bottom: 1px solid #edf4fd;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-detail-content ul li i {
+      color: #1a4cff;
+      width: 24px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: #1a4cff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .close-btn:hover {
+      color: #0b1a33;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      background: #0b1a33;
+      color: #d6e2f5;
+      padding: 56px 0 24px;
+      border-top: 1px solid #1c3150;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h5 {
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #b4c8e5;
+      line-height: 1.8;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: block;
+    }
+
+    .footer-col a:hover {
+      color: white;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .footer-social a {
+      color: #b4c8e5;
+      font-size: 1.5rem;
+      transition: 0.2s;
+    }
+
+    .footer-social a:hover {
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1f3451;
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #8aa1c2;
+    }
+
+    .footer-bottom span i {
+      margin: 0 4px;
+    }
+
+    /* responsiveness */
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      .ratings-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 32px;
+        padding: 20px;
+      }
+      .hero-stats {
+        gap: 16px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-bolt" style="margin-right: 6px;"></i> #1 growth partner</div>
+      <h1>Turn clicks into <span>clients</span> with data‑driven marketing</h1>
+      <p>We build high-performance funnels, ads &amp; brand strategies that actually scale. Trusted by 500+ brands.</p>
+      <div class="hero-cta">
+        <button class="btn-primary"><i class="fas fa-rocket"></i> Get a free audit</button>
+        <button class="btn-outline"><i class="fas fa-play-circle"></i> See case studies</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-number">4.9</span><span class="stat-label">★ avg. rating</span></div>
+        <div class="stat-item"><span class="stat-number">500+</span><span class="stat-label">happy clients</span></div>
+        <div class="stat-item"><span class="stat-number">3.2x</span><span class="stat-label">avg. ROI</span></div>
+      </div>
+    </div>
+    <div class="hero-image"></div>
+  </div>
+</section>
+
+<!-- ===== GOOGLE RATINGS ===== -->
+<section class="ratings-section">
+  <div class="container">
+    <div class="ratings-wrapper">
+      <div class="rating-stars">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <div class="rating-text">
+          <span>4.9</span> · 1,200+ reviews
+        </div>
+        <div class="google-logo">
+          <i class="fab fa-google"></i> Google
+        </div>
+      </div>
+      <div class="rating-extra">
+        <i class="fas fa-check-circle"></i> 
+        <span>“Best agency for performance marketing”</span>
+        <span style="font-weight: 300; color: #5b7290;">— G2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLIENTS ===== -->
+<section class="clients-section">
+  <div class="container">
+    <div class="clients-header">
+      <h3><i class="fas fa-users" style="margin-right: 8px;"></i> Trusted by leading teams</h3>
+    </div>
+    <div class="client-grid">
+      <div class="client-item"><i class="fab fa-slack"></i> Slack</div>
+      <div class="client-item"><i class="fab fa-dropbox"></i> Dropbox</div>
+      <div class="client-item"><i class="fab fa-shopify"></i> Shopify</div>
+      <div class="client-item"><i class="fab fa-airbnb"></i> Airbnb</div>
+      <div class="client-item"><i class="fas fa-crown"></i> Notion</div>
+      <div class="client-item"><i class="fas fa-chart-line"></i> HubSpot</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DESCRIPTION / SERVICES ===== -->
+<section class="description-section">
+  <div class="container">
+    <div class="desc-header">
+      <span class="section-tag">✦ full‑stack digital</span>
+      <h2>Marketing that moves the needle</h2>
+      <p>From awareness to conversion — we combine creativity, media buying, and analytics.</p>
+    </div>
+    <div class="desc-grid">
+      <div class="desc-card">
+        <i class="fas fa-bullseye"></i>
+        <h4>Performance ads</h4>
+        <p>Google, Meta, TikTok &amp; LinkedIn campaigns optimized for ROAS and CAC.</p>
+      </div>
+      <div class="desc-card">
+        <i class="fas fa-code"></i>
+        <h4>Conversion funnels</h4>
+        <p>Landing pages, email sequences &amp; retargeting that convert cold traffic.</p>
+      </div>
+      <div class="desc-card">
+        <i class="fas fa-chart-pie"></i>
+        <h4>Analytics &amp; insights</h4>
+        <p>Real‑time dashboards, attribution modeling and A/B testing.</p>
+      </div>
+      <div class="desc-card">
+        <i class="fas fa-pen-fancy"></i>
+        <h4>Brand &amp; content</h4>
+        <p>Storytelling, video, and social content that builds authority.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE CARDS: About · Careers · Case studies · Contact ===== -->
+<section class="page-section" id="pageCards">
+  <div class="container">
+    <div class="page-section-header">
+      <span class="section-tag">✦ explore</span>
+      <h2>About · Careers · Case studies · Contact</h2>
+      <p>Click any card to view the full page content.</p>
+    </div>
+    <div class="page-cards-grid">
+      <div class="page-card" data-page="about">
+        <i class="fas fa-flag"></i>
+        <h4>About</h4>
+        <p>Our mission, values, and the people behind the work.</p>
+        <button class="btn-page" data-page="about">Read more →</button>
+      </div>
+      <div class="page-card" data-page="careers">
+        <i class="fas fa-briefcase"></i>
+        <h4>Careers</h4>
+        <p>Join a fast‑growing agency with remote &amp; hybrid roles.</p>
+        <button class="btn-page" data-page="careers">Open positions →</button>
+      </div>
+      <div class="page-card" data-page="casestudies">
+        <i class="fas fa-folder-open"></i>
+        <h4>Case studies</h4>
+        <p>Real results from real clients — see how we drive growth.</p>
+        <button class="btn-page" data-page="casestudies">View cases →</button>
+      </div>
+      <div class="page-card" data-page="contact">
+        <i class="fas fa-envelope"></i>
+        <h4>Contact</h4>
+        <p>Let’s talk about your project. We’re here to help.</p>
+        <button class="btn-page" data-page="contact">Get in touch →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEPARATE PAGE DETAILS (About, Careers, Case studies, Contact) ===== -->
+<div class="page-detail" id="detailAbout">
+  <div class="container page-detail-content">
+    <button class="close-btn" onclick="closeDetail()"><i class="fas fa-arrow-left"></i> Back</button>
+    <h2>About AdVantage</h2>
+    <p>We are a digital marketing agency built by former operators and data scientists. Our mission is to make performance marketing transparent, measurable, and human.</p>
+    <ul>
+      <li><i class="fas fa-check-circle"></i> Founded in 2018 · 200+ team members</li>
+      <li><i class="fas fa-check-circle"></i> Offices in New York, London, and Singapore</li>
+      <li><i class="fas fa-check-circle"></i> Certified Google Premier Partner &amp; Meta Business Partner</li>
+      <li><i class="fas fa-check-circle"></i> 95% client retention rate</li>
+    </ul>
+    <p style="margin-top: 20px;">We believe in radical transparency — every client gets full access to data, dashboards, and our strategy meetings.</p>
+  </div>
+</div>
+
+<div class="page-detail" id="detailCareers">
+  <div class="container page-detail-content">
+    <button class="close-btn" onclick="closeDetail()"><i class="fas fa-arrow-left"></i> Back</button>
+    <h2>Careers at AdVantage</h2>
+    <p>We're looking for curious, driven people who want to shape the future of digital marketing. Remote-first culture with optional hubs.</p>
+    <ul>
+      <li><i class="fas fa-bolt"></i> Senior Performance Marketer (Remote)</li>
+      <li><i class="fas fa-bolt"></i> Data Analyst · Marketing Analytics (NYC)</li>
+      <li><i class="fas fa-bolt"></i> Creative Strategist (London)</li>
+      <li><i class="fas fa-bolt"></i> Paid Social Specialist (Singapore)</li>
+    </ul>
+    <p style="margin-top: 20px;">We offer competitive salaries, equity options, unlimited PTO, and a yearly learning budget.</p>
+  </div>
+</div>
+
+<div class="page-detail" id="detailCasestudies">
+  <div class="container page-detail-content">
+    <button class="close-btn" onclick="closeDetail()"><i class="fas fa-arrow-left"></i> Back</button>
+    <h2>Case studies</h2>
+    <p>See how we helped brands scale revenue, reduce CAC, and build lasting marketing engines.</p>
+    <ul>
+      <li><i class="fas fa-chart-line"></i> <strong>Fintech startup:</strong> 4.2x ROAS in 90 days</li>
+      <li><i class="fas fa-chart-line"></i> <strong>D2C e‑commerce:</strong> 340% increase in conversion rate</li>
+      <li><i class="fas fa-chart-line"></i> <strong>SaaS company:</strong> $2.1M pipeline from LinkedIn Ads</li>
+      <li><i class="fas fa-chart-line"></i> <strong>Health &amp; wellness:</strong> 60% lower CPA after funnel redesign</li>
+    </ul>
+    <p style="margin-top: 20px;">We publish full breakdowns with data, creative examples, and strategic insights.</p>
+  </div>
+</div>
+
+<div class="page-detail" id="detailContact">
+  <div class="container page-detail-content">
+    <button class="close-btn" onclick="closeDetail()"><i class="fas fa-arrow-left"></i> Back</button>
+    <h2>Contact us</h2>
+    <p>Ready to accelerate your growth? Reach out — we'll respond within 12 hours.</p>
+    <ul>
+      <li><i class="fas fa-envelope"></i> hello@advantage.agency</li>
+      <li><i class="fas fa-phone"></i> +1 (212) 555‑0199</li>
+      <li><i class="fas fa-map-pin"></i> 30 Rockefeller Plaza, New York, NY</li>
+    </ul>
+    <p style="margin-top: 20px;">Prefer a quick chat? Book a 15‑minute discovery call directly on our website.</p>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5><i class="fas fa-bolt" style="margin-right: 6px;"></i> AdVantage</h5>
+        <p>Data‑driven digital agency.<br />We help brands scale profitably.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#">Paid Media</a>
+        <a href="#">SEO & Content</a>
+        <a href="#">Email Marketing</a>
+        <a href="#">Analytics</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#" onclick="openPage('about'); return false;">About</a>
+        <a href="#" onclick="openPage('careers'); return false;">Careers</a>
+        <a href="#" onclick="openPage('casestudies'); return false;">Case studies</a>
+        <a href="#" onclick="openPage('contact'); return false;">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="#">Blog</a>
+        <a href="#">Guides</a>
+        <a href="#">Webinars</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AdVantage Agency. All rights reserved.</span>
+      <span>
+        <i class="fas fa-map-pin"></i>  New York · London · Singapore
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Open a page detail (hide cards, show detail)
+  function openPage(pageId) {
+    // hide all details
+    document.querySelectorAll('.page-detail').forEach(el => el.classList.remove('active'));
+    // hide the cards section
+    document.getElementById('pageCards').style.display = 'none';
+    // show the selected detail
+    const detailMap = {
+      'about': 'detailAbout',
+      'careers': 'detailCareers',
+      'casestudies': 'detailCasestudies',
+      'contact': 'detailContact'
+    };
+    const target = document.getElementById(detailMap[pageId]);
+    if (target) {
+      target.classList.add('active');
+      // scroll to top of detail
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Close detail: hide all details, show cards
+  function closeDetail() {
+    document.querySelectorAll('.page-detail').forEach(el => el.classList.remove('active'));
+    document.getElementById('pageCards').style.display = 'block';
+    document.getElementById('pageCards').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Attach click handlers to all "btn-page" buttons
+  document.querySelectorAll('.btn-page').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const page = this.getAttribute('data-page');
+      openPage(page);
+    });
+  });
+
+  // Also attach to card click (for better UX)
+  document.querySelectorAll('.page-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+      // if the click is directly on the button, it's already handled.
+      if (e.target.classList.contains('btn-page')) return;
+      const page = this.getAttribute('data-page');
+      openPage(page);
+    });
+  });
+
+  // Ensure that if any detail is open, the cards are hidden
+  // (already handled in openPage/closeDetail)
+
+  // If user clicks on footer "Company" links, open the page
+  // already handled via inline onclick
+</script>
+
+</body>
+</html>
