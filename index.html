@@ -1,25 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AdVantage · Digital Agency</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Marketing · MarketFlow</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
-      font-family: "Inter", sans-serif;
       background: #fafcff;
-      color: #0b1a33;
-      line-height: 1.5;
+      color: #1e293b;
+      line-height: 1.6;
+      scroll-behavior: smooth;
     }
 
     .container {
@@ -28,875 +27,613 @@
       padding: 0 24px;
     }
 
-    /* ----- HERO / ATTRACTIVE SECTION ----- */
-    .hero {
-      padding: 60px 0 40px;
-      background: linear-gradient(145deg, #ffffff 0%, #f5f9ff 100%);
-      border-bottom: 1px solid rgba(0, 20, 80, 0.05);
+    /* ---------- HEADER / NAV ---------- */
+    .navbar {
+      padding: 20px 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      position: sticky;
+      top: 0;
+      background: rgba(250, 252, 255, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 100;
     }
 
-    .hero-grid {
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b2b4a;
+    }
+    .logo span {
+      color: #2a7de1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1e293b;
+      transition: 0.2s;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover {
+      color: #2a7de1;
+      border-bottom-color: #2a7de1;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding: 60px 0 48px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 40px;
     }
-
     .hero-content {
-      flex: 1 1 380px;
+      flex: 1 1 400px;
     }
-
-    .hero-badge {
-      display: inline-block;
-      background: #eef4ff;
-      color: #1a4cff;
-      font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.3px;
-      padding: 6px 16px;
-      border-radius: 40px;
-      margin-bottom: 18px;
-      border: 1px solid rgba(26, 76, 255, 0.15);
-    }
-
-    .hero h1 {
-      font-size: 3.2rem;
+    .hero-content h1 {
+      font-size: 3rem;
       font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
-      color: #0b1a33;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      color: #0b2b4a;
     }
-
-    .hero h1 span {
-      background: linear-gradient(135deg, #1a4cff, #7b3bff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .hero-content h1 i {
+      color: #2a7de1;
     }
-
-    .hero p {
+    .hero-content p {
       font-size: 1.2rem;
-      color: #2a3f5e;
-      max-width: 520px;
-      margin-bottom: 28px;
+      color: #475569;
+      margin: 20px 0 30px;
+      max-width: 500px;
     }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn-primary {
-      background: #0b1a33;
+    .cta-btn {
+      background: #2a7de1;
       color: white;
       border: none;
-      padding: 14px 38px;
-      font-weight: 600;
+      padding: 16px 40px;
       border-radius: 60px;
-      font-size: 1rem;
+      font-weight: 600;
+      font-size: 1.1rem;
       cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 6px 14px rgba(11, 26, 51, 0.12);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      box-shadow: 0 8px 20px rgba(42, 125, 225, 0.3);
+      transition: 0.3s;
     }
-
-    .btn-primary i {
-      font-size: 1rem;
-    }
-
-    .btn-primary:hover {
-      background: #1a2d4a;
+    .cta-btn:hover {
+      background: #1b5fb0;
       transform: scale(1.02);
-      box-shadow: 0 10px 20px rgba(11, 26, 51, 0.18);
     }
-
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid #cbd5e1;
-      color: #1a2d4a;
-      padding: 14px 32px;
-      font-weight: 600;
-      border-radius: 60px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-outline:hover {
-      border-color: #0b1a33;
-      background: #f0f4fe;
-    }
-
-    .hero-stats {
-      margin-top: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 32px;
-    }
-
-    .stat-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .stat-number {
-      font-weight: 700;
-      font-size: 1.6rem;
-      color: #0b1a33;
-    }
-
-    .stat-label {
-      color: #3a4e6b;
-      font-weight: 500;
-    }
-
     .hero-image {
-      flex: 1 1 340px;
-      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23e8f0fe" rx="28"/><circle cx="120" cy="100" r="32" fill="%23c0d4ff"/><circle cx="280" cy="100" r="32" fill="%23a0bfff"/><rect x="80" y="160" width="240" height="60" rx="12" fill="%23ffffff" stroke="%23b3c9ff" stroke-width="2"/><rect x="120" y="240" width="160" height="24" rx="12" fill="%23ffffff" stroke="%23b3c9ff" stroke-width="2"/><path d="M60 60 L100 40 L140 60 L180 40 L220 60 L260 40 L300 60 L340 40 L340 220 L60 220 Z" fill="%23d6e4ff" opacity="0.3"/></svg>') no-repeat center/contain;
-      min-height: 260px;
+      flex: 1 1 300px;
+      background: #e6f0fd;
       border-radius: 32px;
-      background-color: #eaf1fe;
-      background-blend-mode: overlay;
-      box-shadow: 0 20px 40px -12px rgba(0,20,60,0.15);
-    }
-
-    /* ----- GOOGLE RATINGS (SOCIAL PROOF) ----- */
-    .ratings-section {
-      padding: 48px 0 24px;
-      background: white;
-    }
-
-    .ratings-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      background: #f9fcff;
-      padding: 24px 32px;
-      border-radius: 60px;
-      border: 1px solid #e6edf8;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-    }
-
-    .rating-stars {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .stars {
-      color: #f9b93b;
-      font-size: 1.6rem;
-      letter-spacing: 2px;
-    }
-
-    .stars i {
-      margin-right: 2px;
-    }
-
-    .rating-text {
-      font-weight: 600;
-      font-size: 1.2rem;
-    }
-
-    .rating-text span {
-      color: #1a4cff;
-    }
-
-    .rating-extra {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #2d405b;
-    }
-
-    .rating-extra i {
-      color: #1a4cff;
-      font-size: 1.2rem;
-    }
-
-    .google-logo {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 500;
-      background: white;
-      padding: 4px 18px 4px 12px;
-      border-radius: 30px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
-    }
-
-    .google-logo i {
-      font-size: 1.6rem;
-      color: #4285f4;
-    }
-
-    /* ----- CLIENTS (LOGOS) ----- */
-    .clients-section {
-      padding: 40px 0 30px;
-      background: #ffffff;
-      border-bottom: 1px solid #eef3fa;
-    }
-
-    .clients-header {
+      padding: 40px 20px;
       text-align: center;
+      font-size: 4rem;
+      color: #2a7de1;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: radial-gradient(circle at 20% 30%, #ffffff80 0%, #d4e6ff 100%);
+    }
+
+    /* ---------- BRANDS SECTION ---------- */
+    .brands-section {
+      padding: 48px 0 32px;
+      scroll-margin-top: 80px;
+    }
+    .brands-section h2 {
+      font-size: 2rem;
+      font-weight: 600;
       margin-bottom: 24px;
+      text-align: center;
     }
-
-    .clients-header h3 {
-      font-weight: 500;
-      color: #3a4e6b;
-      letter-spacing: 0.3px;
-      font-size: 1rem;
-      text-transform: uppercase;
-    }
-
-    .client-grid {
+    .brand-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      align-items: center;
-      gap: 32px 44px;
-    }
-
-    .client-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 500;
-      color: #1e334f;
-      font-size: 1.1rem;
-      opacity: 0.7;
-      transition: 0.2s;
-    }
-
-    .client-item i {
-      font-size: 2rem;
-      color: #3a5f8b;
-      opacity: 0.6;
-    }
-
-    .client-item:hover {
-      opacity: 1;
-    }
-
-    .client-item .fa-regular {
-      font-size: 1.8rem;
-    }
-
-    /* ----- DESCRIPTION / SERVICES ----- */
-    .description-section {
-      padding: 70px 0 60px;
-      background: #fafcff;
-    }
-
-    .desc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 32px;
-      margin-top: 30px;
-    }
-
-    .desc-card {
+      gap: 40px 60px;
       background: white;
-      padding: 30px 24px;
-      border-radius: 28px;
-      box-shadow: 0 8px 22px -8px rgba(0, 20, 50, 0.06);
-      border: 1px solid #edf4fd;
-      transition: 0.2s;
+      padding: 32px 20px;
+      border-radius: 60px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.02);
     }
-
-    .desc-card:hover {
-      transform: translateY(-6px);
-      border-color: #c6d9ff;
-      box-shadow: 0 16px 30px -12px rgba(26, 76, 255, 0.08);
-    }
-
-    .desc-card i {
-      font-size: 2.2rem;
-      color: #1a4cff;
-      background: #eaf1fe;
-      padding: 10px;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      display: inline-block;
-    }
-
-    .desc-card h4 {
-      font-size: 1.3rem;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .desc-card p {
-      color: #3a4e6b;
-      font-size: 0.98rem;
-    }
-
-    .section-tag {
-      display: inline-block;
-      background: #dce7ff;
-      color: #1a4cff;
-      font-weight: 600;
-      font-size: 0.75rem;
-      letter-spacing: 0.5px;
-      padding: 4px 16px;
-      border-radius: 50px;
-      margin-bottom: 8px;
-    }
-
-    .desc-header h2 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .desc-header p {
-      color: #2f4a6a;
-      max-width: 500px;
-    }
-
-    /* ----- PAGE CARDS (About, Careers, Case studies, Contact) ----- */
-    .page-section {
-      padding: 60px 0 50px;
-      background: white;
-    }
-
-    .page-section-header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .page-section-header h2 {
-      font-size: 2.4rem;
-      font-weight: 700;
-    }
-
-    .page-section-header p {
-      color: #2f4a6a;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .page-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 32px;
-    }
-
-    .page-card {
-      background: #f8fbff;
-      border-radius: 28px;
-      padding: 32px 24px;
-      text-align: center;
-      border: 1px solid #e6edf8;
-      transition: 0.25s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-    }
-
-    .page-card:hover {
-      border-color: #1a4cff;
-      background: white;
-      transform: translateY(-6px);
-      box-shadow: 0 20px 30px -12px rgba(26, 76, 255, 0.10);
-    }
-
-    .page-card i {
-      font-size: 2.6rem;
-      color: #1a4cff;
-      background: #e9f0fe;
-      padding: 16px;
-      border-radius: 50%;
-      margin-bottom: 16px;
-      display: inline-block;
-    }
-
-    .page-card h4 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: #0b1a33;
-    }
-
-    .page-card p {
-      color: #3f5779;
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-
-    .page-card .btn-page {
-      display: inline-block;
-      background: #0b1a33;
-      color: white;
-      padding: 10px 28px;
-      border-radius: 40px;
-      font-weight: 500;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-
-    .page-card .btn-page:hover {
-      background: #1a2d4a;
-      transform: scale(1.02);
-    }
-
-    /* ----- SEPARATE PAGE PREVIEWS (hidden by default, shown via JS) ----- */
-    .page-detail {
-      display: none;
-      background: white;
-      padding: 40px 0 60px;
-      border-top: 1px solid #e6edf8;
-    }
-
-    .page-detail.active {
-      display: block;
-    }
-
-    .page-detail-content {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .page-detail-content h2 {
-      font-size: 2.4rem;
-      margin-bottom: 12px;
-    }
-
-    .page-detail-content p {
-      color: #2f4a6a;
-      font-size: 1.1rem;
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    .page-detail-content ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .page-detail-content ul li {
-      padding: 10px 0;
-      border-bottom: 1px solid #edf4fd;
+    .brand-item {
       display: flex;
       align-items: center;
       gap: 12px;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: #1e293b;
+    }
+    .brand-item i {
+      font-size: 2rem;
+      color: #2a7de1;
+      width: 40px;
+      text-align: center;
     }
 
-    .page-detail-content ul li i {
-      color: #1a4cff;
-      width: 24px;
+    /* ---------- INFO CARDS (description) ---------- */
+    .desc-section {
+      padding: 48px 0 24px;
+      scroll-margin-top: 80px;
     }
-
-    .close-btn {
-      background: transparent;
-      border: none;
-      color: #1a4cff;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 24px;
-    }
-
-    .close-btn:hover {
-      color: #0b1a33;
-    }
-
-    /* ----- FOOTER ----- */
-    .footer {
-      background: #0b1a33;
-      color: #d6e2f5;
-      padding: 56px 0 24px;
-      border-top: 1px solid #1c3150;
-    }
-
-    .footer-grid {
+    .desc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 40px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
     }
-
-    .footer-col h5 {
-      color: white;
-      font-weight: 600;
-      font-size: 1.1rem;
+    .desc-card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+      transition: 0.25s;
+      border: 1px solid #edf2f7;
+    }
+    .desc-card:hover {
+      border-color: #2a7de1;
+      transform: translateY(-6px);
+    }
+    .desc-card i {
+      font-size: 2.4rem;
+      color: #2a7de1;
       margin-bottom: 16px;
-      letter-spacing: -0.2px;
+    }
+    .desc-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+    .desc-card p {
+      color: #475569;
     }
 
-    .footer-col p, .footer-col a {
-      color: #b4c8e5;
-      line-height: 1.8;
-      font-size: 0.95rem;
-      text-decoration: none;
-      display: block;
+    /* extended description row */
+    .extended-desc {
+      margin: 40px 0 20px;
+      background: white;
+      border-radius: 32px;
+      padding: 32px 28px;
+      border: 1px solid #eef4ff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+    }
+    .extended-desc h3 {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      color: #0b2b4a;
+    }
+    .extended-desc p {
+      color: #334155;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+    .extended-desc .highlight {
+      background: #e6f0fd;
+      padding: 2px 10px;
+      border-radius: 40px;
+      font-weight: 500;
     }
 
-    .footer-col a:hover {
-      color: white;
+    /* ---------- FAQ ---------- */
+    .faq-section {
+      padding: 48px 0 24px;
+      scroll-margin-top: 80px;
     }
-
-    .footer-social {
+    .faq-section h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .faq-list {
       display: flex;
-      gap: 18px;
-      margin-top: 8px;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 800px;
+      margin: 0 auto;
     }
-
-    .footer-social a {
-      color: #b4c8e5;
-      font-size: 1.5rem;
-      transition: 0.2s;
-    }
-
-    .footer-social a:hover {
-      color: white;
-      transform: scale(1.05);
-    }
-
-    .footer-bottom {
-      border-top: 1px solid #1f3451;
-      padding-top: 24px;
+    .faq-item {
+      background: white;
+      border-radius: 40px;
+      padding: 6px 20px 6px 28px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      border: 1px solid #e9edf3;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .faq-item:hover {
+      border-color: #b6cbe6;
+    }
+    .faq-question {
+      font-weight: 600;
+      padding: 16px 0;
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 28px 20px 28px;
+      background: white;
+      border-radius: 0 0 28px 28px;
+      margin-top: -6px;
+      color: #334155;
+      border-left: 1px solid #e9edf3;
+      border-right: 1px solid #e9edf3;
+      border-bottom: 1px solid #e9edf3;
+    }
+    .faq-answer.show {
+      display: block;
+    }
+    .faq-toggle {
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #2a7de1;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .faq-toggle:hover {
+      background: #eef4ff;
+    }
+
+    /* ---------- FOOTER (about, contact, terms) ---------- */
+    .footer {
+      margin-top: 60px;
+      background: #0b1f33;
+      color: #d1dcec;
+      border-radius: 48px 48px 0 0;
+      padding: 48px 32px 24px;
+      scroll-margin-top: 80px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+    .footer-col h4 {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+    .footer-col a, .footer-col .fake-link {
+      display: block;
+      color: #b6ccf0;
+      text-decoration: none;
+      margin: 8px 0;
+      transition: 0.2s;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+    .footer-col a:hover, .footer-col .fake-link:hover {
+      color: white;
+      padding-left: 4px;
+    }
+    .footer-bottom {
+      border-top: 1px solid #2b4057;
+      padding-top: 24px;
+      text-align: center;
       font-size: 0.9rem;
-      color: #8aa1c2;
+      color: #8ba0bb;
     }
 
-    .footer-bottom span i {
-      margin: 0 4px;
+    /* ---------- DYNAMIC CONTENT PANEL (for footer links) ---------- */
+    .dynamic-panel {
+      background: #e6f0fd;
+      border-radius: 28px;
+      padding: 24px 28px;
+      margin: 24px 0 8px;
+      display: none;
+      border-left: 6px solid #2a7de1;
+    }
+    .dynamic-panel.active {
+      display: block;
+    }
+    .dynamic-panel h3 {
+      font-size: 1.6rem;
+      color: #0b2b4a;
+      margin-bottom: 12px;
+    }
+    .dynamic-panel p {
+      color: #1e3a5f;
     }
 
-    /* responsiveness */
+    /* ---------- COOKIE CONSENT ---------- */
+    .cookie-consent {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b1f33;
+      color: #f0f6ff;
+      padding: 18px 28px;
+      border-radius: 60px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px 24px;
+      z-index: 999;
+      max-width: 90%;
+      backdrop-filter: blur(2px);
+    }
+    .cookie-consent p {
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .cookie-consent .btn-group {
+      display: flex;
+      gap: 12px;
+    }
+    .cookie-btn {
+      background: transparent;
+      border: 1px solid #6e8bb0;
+      color: white;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cookie-btn.accept {
+      background: #2a7de1;
+      border-color: #2a7de1;
+    }
+    .cookie-btn.accept:hover {
+      background: #1b5fb0;
+    }
+    .cookie-btn.decline:hover {
+      background: #2b4057;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
     @media (max-width: 700px) {
-      .hero h1 {
-        font-size: 2.3rem;
-      }
-      .ratings-wrapper {
-        flex-direction: column;
-        align-items: flex-start;
-        border-radius: 32px;
-        padding: 20px;
-      }
-      .hero-stats {
-        gap: 16px;
-      }
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .navbar { flex-direction: column; gap: 12px; }
+      .hero-content h1 { font-size: 2.4rem; }
+      .cookie-consent { flex-direction: column; text-align: center; border-radius: 28px; padding: 20px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
     }
   </style>
 </head>
 <body>
-
-<!-- ===== HERO ===== -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-content">
-      <div class="hero-badge"><i class="fas fa-bolt" style="margin-right: 6px;"></i> #1 growth partner</div>
-      <h1>Turn clicks into <span>clients</span> with data‑driven marketing</h1>
-      <p>We build high-performance funnels, ads &amp; brand strategies that actually scale. Trusted by 500+ brands.</p>
-      <div class="hero-cta">
-        <button class="btn-primary"><i class="fas fa-rocket"></i> Get a free audit</button>
-        <button class="btn-outline"><i class="fas fa-play-circle"></i> See case studies</button>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item"><span class="stat-number">4.9</span><span class="stat-label">★ avg. rating</span></div>
-        <div class="stat-item"><span class="stat-number">500+</span><span class="stat-label">happy clients</span></div>
-        <div class="stat-item"><span class="stat-number">3.2x</span><span class="stat-label">avg. ROI</span></div>
-      </div>
-    </div>
-    <div class="hero-image"></div>
-  </div>
-</section>
-
-<!-- ===== GOOGLE RATINGS ===== -->
-<section class="ratings-section">
   <div class="container">
-    <div class="ratings-wrapper">
-      <div class="rating-stars">
-        <div class="stars">
-          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+
+    <!-- NAV -->
+    <nav class="navbar">
+      <div class="logo">Market<span>Flow</span></div>
+      <div class="nav-links">
+        <a href="#description">Description</a>
+        <a href="#brands">Brands</a>
+        <a href="#faq">FAQ</a>
+        <a href="#footer">About</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Digital <i>Growth</i> Engine</h1>
+        <p>Data‑driven campaigns, AI insights, and creative storytelling — all in one place.</p>
+        <button class="cta-btn" onclick="alert('🚀 Start your free trial!')">Get started <i class="fas fa-arrow-right" style="margin-left:8px;"></i></button>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-chart-line" style="font-size:5rem;"></i>
+      </div>
+    </section>
+
+    <!-- DESCRIPTION CARDS (main) -->
+    <section class="desc-section" id="description">
+      <div class="desc-grid">
+        <div class="desc-card">
+          <i class="fas fa-bullseye"></i>
+          <h3>Precision targeting</h3>
+          <p>Reach the right audience with AI‑powered segmentation and lookalike modeling. Reduce waste and boost ROAS.</p>
         </div>
-        <div class="rating-text">
-          <span>4.9</span> · 1,200+ reviews
+        <div class="desc-card">
+          <i class="fas fa-rotate"></i>
+          <h3>Omnichannel synergy</h3>
+          <p>Seamless integration across social, search, email, and programmatic channels for a unified brand voice.</p>
         </div>
-        <div class="google-logo">
-          <i class="fab fa-google"></i> Google
-        </div>
-      </div>
-      <div class="rating-extra">
-        <i class="fas fa-check-circle"></i> 
-        <span>“Best agency for performance marketing”</span>
-        <span style="font-weight: 300; color: #5b7290;">— G2</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CLIENTS ===== -->
-<section class="clients-section">
-  <div class="container">
-    <div class="clients-header">
-      <h3><i class="fas fa-users" style="margin-right: 8px;"></i> Trusted by leading teams</h3>
-    </div>
-    <div class="client-grid">
-      <div class="client-item"><i class="fab fa-slack"></i> Slack</div>
-      <div class="client-item"><i class="fab fa-dropbox"></i> Dropbox</div>
-      <div class="client-item"><i class="fab fa-shopify"></i> Shopify</div>
-      <div class="client-item"><i class="fab fa-airbnb"></i> Airbnb</div>
-      <div class="client-item"><i class="fas fa-crown"></i> Notion</div>
-      <div class="client-item"><i class="fas fa-chart-line"></i> HubSpot</div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== DESCRIPTION / SERVICES ===== -->
-<section class="description-section">
-  <div class="container">
-    <div class="desc-header">
-      <span class="section-tag">✦ full‑stack digital</span>
-      <h2>Marketing that moves the needle</h2>
-      <p>From awareness to conversion — we combine creativity, media buying, and analytics.</p>
-    </div>
-    <div class="desc-grid">
-      <div class="desc-card">
-        <i class="fas fa-bullseye"></i>
-        <h4>Performance ads</h4>
-        <p>Google, Meta, TikTok &amp; LinkedIn campaigns optimized for ROAS and CAC.</p>
-      </div>
-      <div class="desc-card">
-        <i class="fas fa-code"></i>
-        <h4>Conversion funnels</h4>
-        <p>Landing pages, email sequences &amp; retargeting that convert cold traffic.</p>
-      </div>
-      <div class="desc-card">
-        <i class="fas fa-chart-pie"></i>
-        <h4>Analytics &amp; insights</h4>
-        <p>Real‑time dashboards, attribution modeling and A/B testing.</p>
-      </div>
-      <div class="desc-card">
-        <i class="fas fa-pen-fancy"></i>
-        <h4>Brand &amp; content</h4>
-        <p>Storytelling, video, and social content that builds authority.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PAGE CARDS: About · Careers · Case studies · Contact ===== -->
-<section class="page-section" id="pageCards">
-  <div class="container">
-    <div class="page-section-header">
-      <span class="section-tag">✦ explore</span>
-      <h2>About · Careers · Case studies · Contact</h2>
-      <p>Click any card to view the full page content.</p>
-    </div>
-    <div class="page-cards-grid">
-      <div class="page-card" data-page="about">
-        <i class="fas fa-flag"></i>
-        <h4>About</h4>
-        <p>Our mission, values, and the people behind the work.</p>
-        <button class="btn-page" data-page="about">Read more →</button>
-      </div>
-      <div class="page-card" data-page="careers">
-        <i class="fas fa-briefcase"></i>
-        <h4>Careers</h4>
-        <p>Join a fast‑growing agency with remote &amp; hybrid roles.</p>
-        <button class="btn-page" data-page="careers">Open positions →</button>
-      </div>
-      <div class="page-card" data-page="casestudies">
-        <i class="fas fa-folder-open"></i>
-        <h4>Case studies</h4>
-        <p>Real results from real clients — see how we drive growth.</p>
-        <button class="btn-page" data-page="casestudies">View cases →</button>
-      </div>
-      <div class="page-card" data-page="contact">
-        <i class="fas fa-envelope"></i>
-        <h4>Contact</h4>
-        <p>Let’s talk about your project. We’re here to help.</p>
-        <button class="btn-page" data-page="contact">Get in touch →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SEPARATE PAGE DETAILS (About, Careers, Case studies, Contact) ===== -->
-<div class="page-detail" id="detailAbout">
-  <div class="container page-detail-content">
-    <button class="close-btn" onclick="closeDetail()"><i class="fas fa-arrow-left"></i> Back</button>
-    <h2>About AdVantage</h2>
-    <p>We are a digital marketing agency built by former operators and data scientists. Our mission is to make performance marketing transparent, measurable, and human.</p>
-    <ul>
-      <li><i class="fas fa-check-circle"></i> Founded in 2018 · 200+ team members</li>
-      <li><i class="fas fa-check-circle"></i> Offices in New York, London, and Singapore</li>
-      <li><i class="fas fa-check-circle"></i> Certified Google Premier Partner &amp; Meta Business Partner</li>
-      <li><i class="fas fa-check-circle"></i> 95% client retention rate</li>
-    </ul>
-    <p style="margin-top: 20px;">We believe in radical transparency — every client gets full access to data, dashboards, and our strategy meetings.</p>
-  </div>
-</div>
-
-<div class="page-detail" id="detailCareers">
-  <div class="container page-detail-content">
-    <button class="close-btn" onclick="closeDetail()"><i class="fas fa-arrow-left"></i> Back</button>
-    <h2>Careers at AdVantage</h2>
-    <p>We're looking for curious, driven people who want to shape the future of digital marketing. Remote-first culture with optional hubs.</p>
-    <ul>
-      <li><i class="fas fa-bolt"></i> Senior Performance Marketer (Remote)</li>
-      <li><i class="fas fa-bolt"></i> Data Analyst · Marketing Analytics (NYC)</li>
-      <li><i class="fas fa-bolt"></i> Creative Strategist (London)</li>
-      <li><i class="fas fa-bolt"></i> Paid Social Specialist (Singapore)</li>
-    </ul>
-    <p style="margin-top: 20px;">We offer competitive salaries, equity options, unlimited PTO, and a yearly learning budget.</p>
-  </div>
-</div>
-
-<div class="page-detail" id="detailCasestudies">
-  <div class="container page-detail-content">
-    <button class="close-btn" onclick="closeDetail()"><i class="fas fa-arrow-left"></i> Back</button>
-    <h2>Case studies</h2>
-    <p>See how we helped brands scale revenue, reduce CAC, and build lasting marketing engines.</p>
-    <ul>
-      <li><i class="fas fa-chart-line"></i> <strong>Fintech startup:</strong> 4.2x ROAS in 90 days</li>
-      <li><i class="fas fa-chart-line"></i> <strong>D2C e‑commerce:</strong> 340% increase in conversion rate</li>
-      <li><i class="fas fa-chart-line"></i> <strong>SaaS company:</strong> $2.1M pipeline from LinkedIn Ads</li>
-      <li><i class="fas fa-chart-line"></i> <strong>Health &amp; wellness:</strong> 60% lower CPA after funnel redesign</li>
-    </ul>
-    <p style="margin-top: 20px;">We publish full breakdowns with data, creative examples, and strategic insights.</p>
-  </div>
-</div>
-
-<div class="page-detail" id="detailContact">
-  <div class="container page-detail-content">
-    <button class="close-btn" onclick="closeDetail()"><i class="fas fa-arrow-left"></i> Back</button>
-    <h2>Contact us</h2>
-    <p>Ready to accelerate your growth? Reach out — we'll respond within 12 hours.</p>
-    <ul>
-      <li><i class="fas fa-envelope"></i> hello@advantage.agency</li>
-      <li><i class="fas fa-phone"></i> +1 (212) 555‑0199</li>
-      <li><i class="fas fa-map-pin"></i> 30 Rockefeller Plaza, New York, NY</li>
-    </ul>
-    <p style="margin-top: 20px;">Prefer a quick chat? Book a 15‑minute discovery call directly on our website.</p>
-  </div>
-</div>
-
-<!-- ===== FOOTER ===== -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h5><i class="fas fa-bolt" style="margin-right: 6px;"></i> AdVantage</h5>
-        <p>Data‑driven digital agency.<br />We help brands scale profitably.</p>
-        <div class="footer-social">
-          <a href="#"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#"><i class="fab fa-twitter"></i></a>
-          <a href="#"><i class="fab fa-youtube"></i></a>
-          <a href="#"><i class="fab fa-instagram"></i></a>
+        <div class="desc-card">
+          <i class="fas fa-chart-simple"></i>
+          <h3>Real‑time analytics</h3>
+          <p>Dashboards that update instantly, so you can pivot faster than the competition. Actionable insights.</p>
         </div>
       </div>
-      <div class="footer-col">
-        <h5>Services</h5>
-        <a href="#">Paid Media</a>
-        <a href="#">SEO & Content</a>
-        <a href="#">Email Marketing</a>
-        <a href="#">Analytics</a>
+
+      <!-- EXTENDED DESCRIPTION (more content) -->
+      <div class="extended-desc">
+        <h3><i class="fas fa-rocket" style="color:#2a7de1; margin-right:12px;"></i> Why MarketFlow?</h3>
+        <p>We combine <span class="highlight">first‑party data</span> with predictive algorithms to deliver campaigns that evolve in real time. Our proprietary <strong>Growth Score</strong> measures brand health, audience engagement, and conversion probability across every touchpoint.</p>
+        <p>From startups to enterprises, we’ve helped over 300 brands increase their digital ROI by an average of <strong>47%</strong> in the first 90 days. Our team of ex‑Google and Meta strategists ensures you stay ahead of algorithm changes and platform trends.</p>
+        <p><i class="fas fa-check-circle" style="color:#2a7de1;"></i> <strong>Included:</strong> Creative studio, A/B testing, weekly strategy calls, and a dedicated account manager.</p>
       </div>
-      <div class="footer-col">
-        <h5>Company</h5>
-        <a href="#" onclick="openPage('about'); return false;">About</a>
-        <a href="#" onclick="openPage('careers'); return false;">Careers</a>
-        <a href="#" onclick="openPage('casestudies'); return false;">Case studies</a>
-        <a href="#" onclick="openPage('contact'); return false;">Contact</a>
+    </section>
+
+    <!-- BRANDS -->
+    <section class="brands-section" id="brands">
+      <h2><i class="fas fa-handshake" style="color:#2a7de1; margin-right:12px;"></i>Trusted by industry leaders</h2>
+      <div class="brand-grid">
+        <div class="brand-item"><i class="fab fa-google"></i> Google</div>
+        <div class="brand-item"><i class="fab fa-meta"></i> Meta</div>
+        <div class="brand-item"><i class="fab fa-amazon"></i> Amazon</div>
+        <div class="brand-item"><i class="fab fa-microsoft"></i> Microsoft</div>
+        <div class="brand-item"><i class="fab fa-salesforce"></i> Salesforce</div>
+        <div class="brand-item"><i class="fas fa-bolt"></i> HubSpot</div>
+        <div class="brand-item"><i class="fab fa-shopify"></i> Shopify</div>
+        <div class="brand-item"><i class="fas fa-database"></i> Snowflake</div>
       </div>
-      <div class="footer-col">
-        <h5>Resources</h5>
-        <a href="#">Blog</a>
-        <a href="#">Guides</a>
-        <a href="#">Webinars</a>
-        <a href="#">Support</a>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <h2><i class="fas fa-circle-question" style="color:#2a7de1; margin-right:12px;"></i>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <span class="faq-question">What is included in your digital marketing package?</span>
+          <button class="faq-toggle"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="faq-answer">Every campaign includes audience research, creative assets, A/B testing, and weekly performance reports. Add‑ons like SEO and influencer outreach are available.</div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <span class="faq-question">How do you measure ROI?</span>
+          <button class="faq-toggle"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="faq-answer">We track multi‑touch attribution, CPA, and LTV. You get a custom dashboard with real‑time metrics and actionable insights.</div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <span class="faq-question">Can I cancel anytime?</span>
+          <button class="faq-toggle"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="faq-answer">Yes. Our plans are month‑to‑month. No hidden fees, no lock‑in contracts. Cancel with 7 days' notice.</div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <span class="faq-question">Do you offer a free trial?</span>
+          <button class="faq-toggle"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="faq-answer">Absolutely. You get a 14‑day free trial with full access to our platform and a strategy session with our senior team.</div>
       </div>
+    </section>
+
+    <!-- DYNAMIC PANEL (About, Contact, Terms) -->
+    <div id="dynamicPanel" class="dynamic-panel">
+      <h3 id="panelTitle">About</h3>
+      <p id="panelContent">We are a digital marketing collective focused on sustainable growth. Our team blends creativity with machine learning to deliver measurable outcomes.</p>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 AdVantage Agency. All rights reserved.</span>
-      <span>
-        <i class="fas fa-map-pin"></i>  New York · London · Singapore
-      </span>
+
+    <!-- FOOTER with About / Contact / Terms (fake links) -->
+    <footer class="footer" id="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#" onclick="loadDynamic('about'); return false;">About</a>
+          <a href="#" onclick="loadDynamic('contact'); return false;">Contact</a>
+          <a href="#" onclick="loadDynamic('terms'); return false;">Terms</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#">SEO & Content</a>
+          <a href="#">Social Ads</a>
+          <a href="#">Email Marketing</a>
+          <a href="#">Analytics</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+          <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 MarketFlow • Built for performance
+      </div>
+    </footer>
+  </div>
+
+  <!-- COOKIE CONSENT -->
+  <div id="cookieConsent" class="cookie-consent">
+    <p><i class="fas fa-cookie-bite" style="margin-right:10px;"></i> We use cookies to improve your experience. By using our site you agree to our <a href="#" onclick="loadDynamic('terms'); return false;" style="color:#8bb4ff; text-decoration:underline;">cookie policy</a>.</p>
+    <div class="btn-group">
+      <button class="cookie-btn accept" onclick="acceptCookies()">Accept</button>
+      <button class="cookie-btn decline" onclick="declineCookies()">Decline</button>
     </div>
   </div>
-</footer>
 
-<script>
-  // Open a page detail (hide cards, show detail)
-  function openPage(pageId) {
-    // hide all details
-    document.querySelectorAll('.page-detail').forEach(el => el.classList.remove('active'));
-    // hide the cards section
-    document.getElementById('pageCards').style.display = 'none';
-    // show the selected detail
-    const detailMap = {
-      'about': 'detailAbout',
-      'careers': 'detailCareers',
-      'casestudies': 'detailCasestudies',
-      'contact': 'detailContact'
-    };
-    const target = document.getElementById(detailMap[pageId]);
-    if (target) {
-      target.classList.add('active');
-      // scroll to top of detail
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  <script>
+    // ---------- FAQ Toggle ----------
+    function toggleFaq(element) {
+      const answer = element.nextElementSibling;
+      const icon = element.querySelector('.faq-toggle i');
+      if (answer.classList.contains('show')) {
+        answer.classList.remove('show');
+        icon.className = 'fas fa-plus';
+      } else {
+        // close others
+        document.querySelectorAll('.faq-answer.show').forEach(el => el.classList.remove('show'));
+        document.querySelectorAll('.faq-toggle i').forEach(el => el.className = 'fas fa-plus');
+        answer.classList.add('show');
+        icon.className = 'fas fa-minus';
+      }
     }
-  }
 
-  // Close detail: hide all details, show cards
-  function closeDetail() {
-    document.querySelectorAll('.page-detail').forEach(el => el.classList.remove('active'));
-    document.getElementById('pageCards').style.display = 'block';
-    document.getElementById('pageCards').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+    // ---------- Dynamic Footer Panel (About, Contact, Terms) ----------
+    const panel = document.getElementById('dynamicPanel');
+    const panelTitle = document.getElementById('panelTitle');
+    const panelContent = document.getElementById('panelContent');
 
-  // Attach click handlers to all "btn-page" buttons
-  document.querySelectorAll('.btn-page').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      const page = this.getAttribute('data-page');
-      openPage(page);
-    });
-  });
+    function loadDynamic(section) {
+      panel.classList.add('active');
+      // scroll to panel smoothly
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-  // Also attach to card click (for better UX)
-  document.querySelectorAll('.page-card').forEach(card => {
-    card.addEventListener('click', function(e) {
-      // if the click is directly on the button, it's already handled.
-      if (e.target.classList.contains('btn-page')) return;
-      const page = this.getAttribute('data-page');
-      openPage(page);
-    });
-  });
+      const contentMap = {
+        about: {
+          title: 'About MarketFlow',
+          text: 'We are a digital marketing collective focused on sustainable growth. Our team blends creativity with machine learning to deliver measurable outcomes. Founded in 2020, we’ve helped 200+ brands scale their online presence. We’re remote‑first with hubs in NYC, London, and Singapore.'
+        },
+        contact: {
+          title: 'Contact us',
+          text: '📧 hello@marketflow.com  ·  📞 +1 (800) 555‑0199  ·  🌐 24/7 chat support. Our offices are in NYC, London, and Singapore. You can also reach us via the live chat on this page.'
+        },
+        terms: {
+          title: 'Terms of Service & Cookie Policy',
+          text: 'By using MarketFlow you agree to our data processing terms. All campaigns are managed under strict GDPR and CCPA compliance. We use cookies only for analytics and personalization. You can withdraw consent anytime. Full terms available upon request.'
+        }
+      };
 
-  // Ensure that if any detail is open, the cards are hidden
-  // (already handled in openPage/closeDetail)
+      const data = contentMap[section] || contentMap.about;
+      panelTitle.textContent = data.title;
+      panelContent.textContent = data.text;
+    }
 
-  // If user clicks on footer "Company" links, open the page
-  // already handled via inline onclick
-</script>
+    // ---------- Cookie Consent ----------
+    const cookieBanner = document.getElementById('cookieConsent');
 
+    function acceptCookies() {
+      cookieBanner.style.display = 'none';
+      localStorage.setItem('cookieConsent', 'accepted');
+    }
+
+    function declineCookies() {
+      cookieBanner.style.display = 'none';
+      localStorage.setItem('cookieConsent', 'declined');
+    }
+
+    // Check if consent already given
+    (function checkCookieConsent() {
+      if (localStorage.getItem('cookieConsent')) {
+        cookieBanner.style.display = 'none';
+      }
+    })();
+
+    // Smooth nav links (already using #)
+    console.log('MarketFlow landing ready — all interactions on same page.');
+  </script>
 </body>
 </html>
